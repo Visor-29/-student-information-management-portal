@@ -6,12 +6,12 @@ require_once "db_connect.php";
 $staff = [
     [
         "username" => "admin",
-        "password" => "Admin@12345",
+        "password" => "CHANGE_ME_ADMIN",
         "role" => "admin"
     ],
     [
         "username" => "lecturer",
-        "password" => "Lecturer@12345",
+        "password" => "CHANGE_ME_LECTURER",
         "role" => "lecturer"
     ]
 ];
