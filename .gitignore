@@ -1,0 +1,11 @@
+
+# Local configuration and secrets
+.env
+config.local.php
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
