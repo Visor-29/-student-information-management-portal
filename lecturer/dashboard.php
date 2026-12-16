@@ -4,7 +4,6 @@ session_start();
 
 require_once "../db_connect.php";
 
-// Allow lecturers only
 if (
     !isset($_SESSION['user_id']) ||
     $_SESSION['role'] !== 'lecturer'
@@ -13,17 +12,14 @@ if (
     exit;
 }
 
-// Count registered students
 $student_count = $conn->query(
     "SELECT COUNT(*) AS total FROM students"
 )->fetch_assoc()['total'];
 
-// Count academic programmes
 $programme_count = $conn->query(
     "SELECT COUNT(*) AS total FROM programmes"
 )->fetch_assoc()['total'];
 
-// Retrieve recently registered students
 $recent_students = $conn->query(
     "SELECT s.full_name, s.registration_number,
             s.email, p.programme_name
@@ -37,13 +33,10 @@ $recent_students = $conn->query(
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Lecturer Dashboard | Zenith University</title>
-
     <link rel="stylesheet" href="../assets/css/style.css">
 
     <style>
@@ -129,7 +122,7 @@ $recent_students = $conn->query(
         <ul class="nav-links">
             <li><a href="../index.php">Home</a></li>
             <li><a href="dashboard.php">Dashboard</a></li>
-            <li><a href="view_students.php">Student Records</a></li>
+            <li><a href="../admin/view_students.php">Student Records</a></li>
             <li><a href="../logout.php">Logout</a></li>
         </ul>
     </nav>
@@ -139,7 +132,6 @@ $recent_students = $conn->query(
 
     <section class="welcome">
         <h1>Lecturer Dashboard</h1>
-
         <p>
             Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?>.
             Access student information and academic records.
@@ -161,7 +153,6 @@ $recent_students = $conn->query(
     </section>
 
     <section class="records">
-
         <h2>Recently Registered Students</h2>
 
         <table>
@@ -175,34 +166,24 @@ $recent_students = $conn->query(
             </thead>
 
             <tbody>
-
                 <?php if ($recent_students->num_rows > 0): ?>
 
                     <?php while ($student = $recent_students->fetch_assoc()): ?>
-
                         <tr>
                             <td><?php echo htmlspecialchars($student['full_name']); ?></td>
-
                             <td><?php echo htmlspecialchars($student['registration_number']); ?></td>
-
                             <td><?php echo htmlspecialchars($student['email']); ?></td>
-
                             <td><?php echo htmlspecialchars($student['programme_name']); ?></td>
                         </tr>
-
                     <?php endwhile; ?>
 
                 <?php else: ?>
-
                     <tr>
                         <td colspan="4">No student records available.</td>
                     </tr>
-
                 <?php endif; ?>
-
             </tbody>
         </table>
-
     </section>
 
 </main>
